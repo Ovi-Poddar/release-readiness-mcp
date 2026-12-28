@@ -14,6 +14,19 @@ python -m venv .venv
 
 The demo starts the MCP server over stdio, discovers its tools, checks five sample pull requests, and saves the stale-check example to `briefs/`. The fixtures use a fictional repository. The offline demo needs no credentials, paid services, or network after installation. [Recorded terminal demo](docs/demo.cast)
 
+## Open the dashboard
+
+From the project directory:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -e ".[dashboard]"
+.\.venv\Scripts\python.exe -m streamlit run scripts/dashboard.py
+```
+
+Open [the local dashboard](http://127.0.0.1:8501). Start with **Demo fixtures** or switch to **Live GitHub** and enter a pull request URL or number for the configured repository. The result shows the assessed commit, required check outcomes, and links to available GitHub evidence.
+
+**Download snapshot** exports the result shown in the browser. **Recheck and save locally** calls the MCP save tool, which verifies the evidence again before writing the brief. The UI uses the same stdio tools as the terminal demo. Set `RELEASE_READINESS_POLICY` to load a different GitHub policy, or `RELEASE_READINESS_BRIEFS` to choose where the server saves briefs. Setting `OPENAI_API_KEY` for the dashboard enables an optional explanation button.
+
 | Fixture PR | Expected result | Evidence |
 |---|---|---|
 | 1 | Ready | Both required checks passed on the current commit |
@@ -55,6 +68,7 @@ The second command enables one short GPT-5.4 mini explanation. On Windows it can
 ```mermaid
 flowchart LR
     Client[MCP client] --> Server[Python MCP server]
+    Dashboard[Streamlit dashboard] --> Server
     Server --> Policy[Configured release policy]
     Server --> Source[GitHub Checks API or local fixtures]
     Source --> Rules[Deterministic readiness assessment]
@@ -74,6 +88,6 @@ The decision describes the configured checklist. The first version covers GitHub
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-The suite covers readiness outcomes, newer reruns, wrong-app evidence, incomplete REST evidence, changed commits, and MCP discovery and tool calls over stdio. GitHub Actions runs the same offline suite.
+The suite covers readiness outcomes, newer reruns, wrong-app evidence, incomplete REST evidence, changed commits, and MCP discovery and tool calls over stdio. With the dashboard extra, it also checks assessment, brief saving, and switching evidence sources in Streamlit. GitHub Actions runs the full offline suite.
 
 References. [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) · [GitHub Check Runs API](https://docs.github.com/en/rest/checks/runs) · [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
