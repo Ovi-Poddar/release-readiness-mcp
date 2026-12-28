@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "release-readiness-mcp"
+version = "0.1.0"
+description = "An MCP server for checking release evidence against a pull request's current commit."
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.26,<2", "pydantic>=2.11,<3"]
+
+[project.scripts]
+release-readiness-mcp = "release_readiness_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

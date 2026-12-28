@@ -1,0 +1,6 @@
+{
+  "repository": "Ovi-Poddar/Portfolio",
+  "required_checks": [
+    {"app": "github-actions", "name": "deploy"}
+  ]
+}

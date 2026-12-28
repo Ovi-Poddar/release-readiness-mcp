@@ -1,0 +1,7 @@
+{
+  "repository": "demo-org/payments-api",
+  "required_checks": [
+    {"app": "github-actions", "name": "unit-tests"},
+    {"app": "github-actions", "name": "build"}
+  ]
+}
